@@ -79,7 +79,7 @@ jobs:
     if: |
       github.event_name == 'pull_request' &&
       github.event.pull_request.user.login == 'dependabot[bot]' &&
-      github.event.pull_request.assignees[0] == null
+      toJSON(github.event.pull_request.assignees) == '[]'
     permissions:
       pull-requests: write
     uses: ./.github/workflows/dependabot-assign.yml
