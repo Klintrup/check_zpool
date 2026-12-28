@@ -5,7 +5,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/Klintrup/check_zpool)](https://github.com/Klintrup/check_zpool/releases)
 [![Contributors](https://img.shields.io/github/contributors-anon/Klintrup/check_zpool)](https://github.com/Klintrup/check_zpool/graphs/contributors)
 [![Issues](https://img.shields.io/github/issues/Klintrup/check_zpool)](https://github.com/Klintrup/check_zpool/issues)
-[![build](https://img.shields.io/github/actions/workflow/status/Klintrup/check_zpool/shellcheck.yml)](https://github.com/Klintrup/check_zpool/actions/workflows/shellcheck.yml)
+[![build](https://img.shields.io/github/actions/workflow/status/Klintrup/check_zpool/lint.yml)](https://github.com/Klintrup/check_zpool/actions/workflows/lint.yml)
 
 ## Synopsis
 

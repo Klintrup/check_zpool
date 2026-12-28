@@ -10,12 +10,16 @@
     "check_smartarray.sh"
   ],
   "words": [
+    "Søren",
     "Klintrup",
     "Codacy",
     "NRPE",
     "camcontrol",
     "devlist",
     "systemcalls",
-    "devicestring"
+    "devicestring",
+    "ERRORSTRING",
+    "OKSTRING",
+    "unavail"
   ]
 }
