@@ -43,7 +43,7 @@ jobs:
 
           case "$FPM_TARGET" in
             deb|rpm)
-              package_extension="$FPM_TARGET"
+              package_extension="${FPM_TARGET}"
               ;;
             freebsd)
               package_extension=txz
@@ -63,8 +63,8 @@ jobs:
             -p "check_zpool-${version}.${package_extension}"
             --license 'Apache 2.0'
             --architecture all
-            --version "$version"
-            --inputs "$package_manifest"
+            --version "${version}"
+            --inputs "${package_manifest}"
           )
 
           if [ "$FPM_TARGET" = freebsd ]; then
