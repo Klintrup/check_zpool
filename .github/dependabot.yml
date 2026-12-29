@@ -11,4 +11,14 @@ updates:
     rebase-strategy: "auto"
     cooldown:
       default-days: 14
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      timezone: "Europe/Copenhagen"
+    commit-message:
+      prefix: "bot:"
+    rebase-strategy: "auto"
+    cooldown:
+      default-days: 14
 ...

@@ -32,11 +32,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install FPM
-        run: |
-          gem install fpm --user-install --version 1.18.0 --no-document
-          echo "$(gem env user_gemhome)/bin" >> "${GITHUB_PATH}"
+        run: bundle install
       - run: |
-          fpm \
+          bundle exec fpm \
             --verbose \
             -s dir \
             -n check_zpool \
