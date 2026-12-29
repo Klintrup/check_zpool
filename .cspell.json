@@ -20,6 +20,9 @@
     "devicestring",
     "ERRORSTRING",
     "OKSTRING",
-    "unavail"
+    "unavail",
+    "WARNINGSTRING",
+    "Bemail",
+    "resilvering"
   ]
 }

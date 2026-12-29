@@ -1,0 +1,3 @@
+check_zpool.sh=/usr/local/bin/check_zpool
+man/check_zpool.8=/usr/local/man/man8/check_zpool.8
+LICENSE=/usr/local/share/licenses/check_zpool/LICENSE
