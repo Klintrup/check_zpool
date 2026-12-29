@@ -33,8 +33,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Bundler
         run: |
+          user_gem_home="$(gem env user_gemhome)"
           gem install bundler --user-install --no-document
-          echo "$(gem env user_gemhome)/bin" >> "$GITHUB_PATH"
+          echo "GEM_HOME=$user_gem_home" >> "$GITHUB_ENV"
+          echo "$user_gem_home/bin" >> "$GITHUB_PATH"
       - name: Install FPM
         run: bundle install
       - run: |
