@@ -23,7 +23,8 @@ jobs:
         with:
           fpm_args: "check_zpool.sh=/usr/bin/check_zpool man/check_zpool.8=/usr/share/man/man8/check_zpool.8 LICENSE=/usr/share/doc/check_zpool/copyright"
           fpm_opts: "--verbose -s dir -n check_zpool -t ${{ matrix.target }} -p check_zpool-${version}.${{ matrix.target }} --license 'Apache 2.0' --architecture all --depends zfsutils-linux --version 1.0.0"
-      - run: ls -l
+      - name: List files in the package directory
+        run: ls -l
   build-freebsd-package:
     name: Build FreeBSD package
     runs-on: ubuntu-latest
@@ -39,7 +40,8 @@ jobs:
           gem install bundler --user-install --no-document
       - name: Install FPM
         run: bundle install
-      - run: |
+      - name: Build FreeBSD package
+        run: |
           bundle exec fpm \
             --verbose \
             -s dir \
@@ -53,4 +55,5 @@ jobs:
             check_zpool.sh=/usr/local/bin/check_zpool \
             man/check_zpool.8=/usr/local/man/man8/check_zpool.8 \
             LICENSE=/usr/local/share/licenses/check_zpool/LICENSE
-      - run: ls -l
+      - name: List files in the package directory
+        run: ls -l
