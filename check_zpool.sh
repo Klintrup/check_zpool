@@ -22,29 +22,29 @@ for DEVICE in ${DEVICES}; do
     if ! [ "${ERR}" = 2 ]; then ERR=3; fi
   else
     case $(echo "${DEVICESTRING}" | tr '[:upper:]' '[:lower:]' | sed -Ee 's/.*(degraded|faulted|offline|online|removed|unavail).*/\1/') in
-      degraded)
-        ERR=2
-        ERRORSTRING="${ERRORSTRING} / ${DEVICE}: DEGRADED"
-        ;;
-      faulted)
-        ERR=2
-        ERRORSTRING="${ERRORSTRING} / ${DEVICE}: FAULTED"
-        ;;
-      offline)
-        ERR=2
-        ERRORSTRING="${ERRORSTRING} / ${DEVICE}: OFFLINE"
-        ;;
-      removed)
-        ERR=2
-        ERRORSTRING="${ERRORSTRING} / ${DEVICE}: REMOVED"
-        ;;
-      unavail)
-        ERR=2
-        ERRORSTRING="${ERRORSTRING} / ${DEVICE}: UNAVAIL"
-        ;;
-      online)
-        OKSTRING="${OKSTRING} / ${DEVICE}: online"
-        ;;
+    degraded)
+      ERR=2
+      ERRORSTRING="${ERRORSTRING} / ${DEVICE}: DEGRADED"
+      ;;
+    faulted)
+      ERR=2
+      ERRORSTRING="${ERRORSTRING} / ${DEVICE}: FAULTED"
+      ;;
+    offline)
+      ERR=2
+      ERRORSTRING="${ERRORSTRING} / ${DEVICE}: OFFLINE"
+      ;;
+    removed)
+      ERR=2
+      ERRORSTRING="${ERRORSTRING} / ${DEVICE}: REMOVED"
+      ;;
+    unavail)
+      ERR=2
+      ERRORSTRING="${ERRORSTRING} / ${DEVICE}: UNAVAIL"
+      ;;
+    online)
+      OKSTRING="${OKSTRING} / ${DEVICE}: online"
+      ;;
     esac
   fi
 done
