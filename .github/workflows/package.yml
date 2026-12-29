@@ -34,9 +34,9 @@ jobs:
       - name: Install Bundler
         run: |
           user_gem_home="$(gem env user_gemhome)"
-          gem install bundler --user-install --no-document
           echo "GEM_HOME=$user_gem_home" >> "$GITHUB_ENV"
           echo "$user_gem_home/bin" >> "$GITHUB_PATH"
+          gem install bundler --user-install --no-document
       - name: Install FPM
         run: bundle install
       - run: |
