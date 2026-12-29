@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  build-packages:
+  build-linux-packages:
     name: Build packages
     runs-on: ubuntu-latest
     strategy:
@@ -21,6 +21,19 @@ jobs:
       - name: action-fpm
         uses: bpicode/github-action-fpm@7502b06a5a58390398d4002bd284f8cb3caae6eb # v0.9.3
         with:
-          fpm_args: 'check_zpool.sh=/usr/bin/check_zpool man/check_zpool.8=/usr/share/man/man8/check_zpool.8 LICENSE=/usr/share/doc/check_zpool/copyright'
+          fpm_args: "check_zpool.sh=/usr/bin/check_zpool man/check_zpool.8=/usr/share/man/man8/check_zpool.8 LICENSE=/usr/share/doc/check_zpool/copyright"
           fpm_opts: "--verbose -s dir -n check_zpool -t ${{ matrix.target }} -p check_zpool-${version}.${{ matrix.target }} --license 'Apache 2.0' --architecture all --depends zfsutils-linux --version 1.0.0"
+      - run: ls -l
+  build-freebsd-package:
+    name: Build FreeBSD package
+    runs-on: ubuntu-latest
+    env:
+      version: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: action-fpm
+        uses: bpicode/github-action-fpm@7502b06a5a58390398d4002bd284f8cb3caae6eb # v0.9.3
+        with:
+          fpm_args: "check_zpool.sh=/usr/bin/check_zpool man/check_zpool.8=/usr/share/man/man8/check_zpool.8 LICENSE=/usr/share/doc/check_zpool/copyright"
+          fpm_opts: "--verbose -s dir -n check_zpool -t freebsd -p check_zpool-${version}.freebsd --license 'Apache 2.0' --architecture all --version 1.0.0"
       - run: ls -l
