@@ -1,6 +1,8 @@
 on:
   pull_request:
     branches: [ "main" ]
+  release:
+    types: [published]
 
 name: package
 
@@ -14,8 +16,6 @@ jobs:
     strategy:
       matrix:
         target: [deb, rpm, freebsd]
-    env:
-      version: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install RPM build tools
@@ -35,6 +35,12 @@ jobs:
         env:
           FPM_TARGET: ${{ matrix.target }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = release ]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version=0.0.0
+          fi
+
           case "$FPM_TARGET" in
             deb|rpm)
               package_extension="$FPM_TARGET"
@@ -57,7 +63,7 @@ jobs:
             -p "check_zpool-${version}.${package_extension}"
             --license 'Apache 2.0'
             --architecture all
-            --version 1.0.0
+            --version "$version"
             --inputs "$package_manifest"
           )
 
@@ -70,3 +76,28 @@ jobs:
           bundle exec fpm "${fpm_args[@]}"
       - name: List files in the package directory
         run: ls -l
+      - name: Upload package artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: check_zpool-${{ matrix.target }}
+          path: check_zpool-*
+          if-no-files-found: error
+          retention-days: 30
+  publish-release:
+    name: Attach packages to release
+    if: github.event_name == 'release'
+    needs: build-linux-packages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download package artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Upload assets to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" dist/* --clobber
