@@ -31,9 +31,20 @@ jobs:
       version: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: action-fpm
-        uses: bpicode/github-action-fpm@7502b06a5a58390398d4002bd284f8cb3caae6eb # v0.9.3
+      - uses: fortran-lang/setup-fpm@v12
         with:
-          fpm_args: "check_zpool.sh=/usr/bin/check_zpool man/check_zpool.8=/usr/share/man/man8/check_zpool.8 LICENSE=/usr/share/doc/check_zpool/copyright"
-          fpm_opts: "--verbose -s dir -n check_zpool -t freebsd -p check_zpool-${version}.freebsd --license 'Apache 2.0' --architecture all --version 1.0.0"
+          github-token: ${{ github.token }}
+      - run: |
+          fpm \
+            --verbose \
+            -s dir \
+            -n check_zpool \
+            -t freebsd \
+            -p check_zpool-${version}.freebsd \
+            --license 'Apache 2.0' \
+            --architecture all \
+            --version 1.0.0 \
+            check_zpool.sh=/usr/bin/check_zpool \
+            man/check_zpool.8=/usr/share/man/man8/check_zpool.8 \
+            LICENSE=/usr/share/doc/check_zpool/copyright
       - run: ls -l
