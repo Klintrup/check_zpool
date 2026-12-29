@@ -31,20 +31,20 @@ jobs:
       version: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: fortran-lang/setup-fpm@v12
-        with:
-          github-token: ${{ github.token }}
+      - name: Install FPM 1.18.0
+        run: gem install fpm --version 1.18.0 --no-document
       - run: |
           fpm \
             --verbose \
             -s dir \
             -n check_zpool \
             -t freebsd \
-            -p check_zpool-${version}.freebsd \
+            -p check_zpool-${version}.txz \
             --license 'Apache 2.0' \
             --architecture all \
+            --freebsd-osversion '*' \
             --version 1.0.0 \
-            check_zpool.sh=/usr/bin/check_zpool \
-            man/check_zpool.8=/usr/share/man/man8/check_zpool.8 \
-            LICENSE=/usr/share/doc/check_zpool/copyright
+            check_zpool.sh=/usr/local/bin/check_zpool \
+            man/check_zpool.8=/usr/local/man/man8/check_zpool.8 \
+            LICENSE=/usr/local/share/licenses/check_zpool/LICENSE
       - run: ls -l
