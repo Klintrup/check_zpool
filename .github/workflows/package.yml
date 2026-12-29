@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        target: [deb, rpm, pkg]
+        target: [deb, rpm, freebsd]
     env:
       version: ${{ github.sha }}
     steps:
