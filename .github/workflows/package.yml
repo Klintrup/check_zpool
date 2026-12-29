@@ -1,6 +1,6 @@
 on:
-    pull_request:
-      branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
 
 name: package
 
@@ -12,14 +12,15 @@ jobs:
     name: Build packages
     runs-on: ubuntu-latest
     strategy:
-        matrix:
-            target: [deb, rpm, pkg]
+      matrix:
+        target: [deb, rpm, pkg]
     env:
-        version: ${{ github.sha }}
+      version: ${{ github.sha }}
     steps:
-        - uses: actions/checkout@v4
-        - name: action-fpm
-          uses: Klintrup/github-action-fpm@update-action
-          with:
-            fpm_opts: "--verbose -t ${{ matrix.target }} -p check_zpool-${version}.${{ matrix.target }} --depends zfsutils-linux --version 1.0.0"
-        - run: ls -l
+      - uses: actions/checkout@v4
+      - name: action-fpm
+        uses: bpicode/github-action-fpm@7502b06a5a58390398d4002bd284f8cb3caae6eb # v0.9.3
+        with:
+          fpm_args: './build'
+          fpm_opts: "--verbose -t ${{ matrix.target }} -p check_zpool-${version}.${{ matrix.target }} --depends zfsutils-linux --version 1.0.0"
+      - run: ls -l
