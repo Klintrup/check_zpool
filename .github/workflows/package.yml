@@ -17,10 +17,10 @@ jobs:
     env:
       version: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: action-fpm
         uses: bpicode/github-action-fpm@7502b06a5a58390398d4002bd284f8cb3caae6eb # v0.9.3
         with:
-          fpm_args: './build'
-          fpm_opts: "--verbose -t ${{ matrix.target }} -p check_zpool-${version}.${{ matrix.target }} --depends zfsutils-linux --version 1.0.0"
+          fpm_args: 'check_zpool.sh=/usr/bin/check_zpool man/check_zpool.8=/usr/share/man/man8/check_zpool.8 LICENSE=/usr/share/doc/check_zpool/copyright'
+          fpm_opts: "--verbose -s dir -n check_zpool -t ${{ matrix.target }} -p check_zpool-${version}.${{ matrix.target }} --license 'Apache 2.0' --architecture all --depends zfsutils-linux --version 1.0.0"
       - run: ls -l
