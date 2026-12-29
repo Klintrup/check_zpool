@@ -31,6 +31,10 @@ jobs:
       version: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Bundler
+        run: |
+          gem install bundler --user-install --no-document
+          echo "$(gem env user_gemhome)/bin" >> "$GITHUB_PATH"
       - name: Install FPM
         run: bundle install
       - run: |
